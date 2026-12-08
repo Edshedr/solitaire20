@@ -213,7 +213,7 @@ drawMenu=function(){
   const opt=document.createElement('button');opt.type='button';opt.className='campaign-option';opt.setAttribute('aria-current',String(chosen));if(!available&&!chosen)opt.setAttribute('aria-disabled','true');
   const label=document.createElement('span');label.textContent=campaignLabel(c);opt.append(label);
   const mark=document.createElement('span');mark.textContent=chosen?'✓':available?'':'🔒';mark.setAttribute('aria-hidden','true');opt.append(mark);
-  opt.onclick=()=>{if(busy||race)return;close(true);if(chosen)return;if(!available){help.textContent=!supported?tr('Для этого забега потребуется обновление приложения.','This race requires an app update.'):id===2&&!c.unlocked?tr('Для открытия Забега II пройдите зачётный Забег I.','Complete ranked Race I to unlock Race II.'):tr('Этот забег пока недоступен.','This race is not available yet.');help.hidden=false;return;}
+  opt.onclick=()=>{if(busy||race)return;close(true);if(chosen)return;if(!available){help.textContent=!supported?tr('Для этого забега потребуется обновление приложения.','This race requires an app update.'):id===2&&!c.unlocked?tr('Для открытия Забега II завершите свободный Забег I или Забег дня первой кампании.','Complete a free race or a daily race in Race I to unlock Race II.'):tr('Этот забег пока недоступен.','This race is not available yet.');help.hidden=false;return;}
    run(async()=>{selectedCampaign=id;records.best=records.dailyBest=null;records.stages=Array(11).fill(null);records.trainingStages=Array(11).fill(null);records.days={};await refresh();drawMenu();saveLocal();});};
   options.append(opt);
  }
